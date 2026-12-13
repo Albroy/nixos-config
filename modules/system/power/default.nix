@@ -13,10 +13,24 @@
 
       services.udev.extraRules = ''
         SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="0", TAG+="systemd", ENV{SYSTEMD_WANTS}+="power-on-battery.service"
-
-        # Battery charge mode: Long_Life at boot, writable by `users` for battery-mode.
-        ACTION=="add", SUBSYSTEM=="power_supply", KERNEL=="BAT0", TEST=="charge_types", ATTR{charge_types}="Long_Life", RUN+="${pkgs.coreutils}/bin/chgrp users /sys%p/charge_types", RUN+="${pkgs.coreutils}/bin/chmod g+w /sys%p/charge_types"
       '';
+
+      # too late for a udev rule on BAT0, so wait for it here.
+      systemd.services.battery-charge-mode = {
+        description = "Set battery charge mode to Long_Life, writable by users";
+        wantedBy = [ "multi-user.target" ];
+        unitConfig.ConditionPathExists = "/sys/class/power_supply/BAT0";
+        serviceConfig.Type = "oneshot";
+        path = [ pkgs.coreutils ];
+        script = ''
+          f=/sys/class/power_supply/BAT0/charge_types
+          for _ in $(seq 30); do [ -e "$f" ] && break; sleep 1; done
+          [ -e "$f" ] || exit 0
+          echo Long_Life > "$f"
+          chgrp users "$f"
+          chmod g+w "$f"
+        '';
+      };
 
       systemd.services.power-on-battery = {
         description = "Set power profile from battery level on AC unplug";
