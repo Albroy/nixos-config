@@ -23,10 +23,10 @@ let
     unflake_git_https---github-com-nix-community-NUR_shallow = {
       type = "git";
       url = "https://github.com/nix-community/NUR";
-      rev = "5a7a96590775cd4730c0f056f898dee298ffd63c";
+      rev = "253c2a6865a5ba0b8ffcaf4aa155e19d61f8b209";
       shallow = true;
-      lastModified = 1797108173;
-      narHash = "sha256-I0al1vNVm6jVoVbJxcvz6N/Hn3/lSTxjtOGjG+am7qg=";
+      lastModified = 1797175989;
+      narHash = "sha256-qAXsBfZTGzX6yPNxtflIvE7CJWTVkxLOfzNYZdV3b7I=";
     };
     unflake_git_https---github-com-vic-import-tree_shallow = {
       type = "git";
@@ -38,10 +38,10 @@ let
     };
     unflake_tarball_https---channels-nixos-org-nixos-26-11-nixexprs-tar-xz = {
       type = "tarball";
-      url = "https://releases.nixos.org/nixos/26.11/nixos-26.11.2099.66c57d832198/nixexprs.tar.xz";
-      rev = "66c57d8321982360dbdfea29dc7815778ae28b97";
-      lastModified = 315532800;
-      narHash = "sha256-Cx6EL0p+aPGVgahpO5NB3z3iPT21IitThob5I1HX4dc=";
+      url = "https://releases.nixos.org/nixos/26.11/nixos-26.11.2320.ff8c1669a92f/nixexprs.tar.xz";
+      rev = "ff8c1669a92f2e940794464130164ea73ed8c9a6";
+      lastModified = 1797089183;
+      narHash = "sha256-xnDxh/L4PLj+cYEfC4Otfi7O0VabGMHUmFxlcRqAgJc=";
     };
     unflake_tarball_https---channels-nixos-org-nixos-unstable-nixexprs-tar-xz = {
       type = "tarball";
