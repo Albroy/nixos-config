@@ -7,11 +7,12 @@ let
 in
 {
   modules.nixos.desktop = {
-    security.pam.services.hyprlock = { };
+    # hyprlock handles the fingerprint itself (D-Bus); PAM would block on it first.
+    security.pam.services.hyprlock.fprintAuth = false;
   };
 
   modules.homeManager.desktop =
-    { config, ... }:
+    { config, osConfig, ... }:
     let
       hyprctl = "${config.wayland.windowManager.hyprland.package}/bin/hyprctl";
       dpms = action: "${hyprctl} dispatch 'hl.dsp.dpms({ action = \"${action}\" })'";
@@ -21,6 +22,7 @@ in
         enable = true;
         settings = {
           general.hide_cursor = true;
+          auth."fingerprint:enabled" = osConfig.services.fprintd.enable;
 
           background = [
             {

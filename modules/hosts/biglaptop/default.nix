@@ -4,23 +4,35 @@ let
   aspects = config.modules.nixos;
 in
 {
-  modules.nixos.biglaptop = {
-    imports = [
-      ./_hardware-configuration.nix
-    ]
-    ++ (with aspects; [
-      base
-      system
-      desktop
-      shell
-      dev
-      apps
-      alb
-    ]);
+  modules.nixos.biglaptop =
+    { pkgs, ... }:
+    {
+      imports = [
+        ./_hardware-configuration.nix
+      ]
+      ++ (with aspects; [
+        base
+        system
+        desktop
+        shell
+        dev
+        apps
+        alb
+      ]);
 
-    networking.hostName = "biglaptop";
-    system.stateVersion = "26.11";
-  };
+      hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
+      environment.systemPackages = [ pkgs.libva-utils ];
+
+      # Goodix 27c6:550a: unsupported by libfprint
+      services.fprintd = {
+        enable = true;
+        tod.enable = true;
+        tod.driver = pkgs.libfprint-2-tod1-goodix-550a;
+      };
+
+      networking.hostName = "biglaptop";
+      system.stateVersion = "26.11";
+    };
 
   my.gaming.gpuFilter = "Intel";
 
