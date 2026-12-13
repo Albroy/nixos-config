@@ -54,6 +54,7 @@ window#waybar {
 
 /* Right modules */
 #privacy,
+#custom-usb,
 #backlight,
 #pulseaudio,
 #network,
@@ -71,6 +72,10 @@ window#waybar {
 /* Accent colors */
 #privacy {
     color: @red;
+}
+
+#custom-usb {
+    color: @yellow;
 }
 
 #backlight {

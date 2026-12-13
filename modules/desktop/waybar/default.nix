@@ -30,6 +30,7 @@ in
 
             modules-right = [
               "privacy"
+              "custom/usb"
               "backlight"
               "pulseaudio"
               "network"
