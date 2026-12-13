@@ -1,0 +1,8 @@
+name: <%= @args[0] %>
+root: <%= ENV["WORKSPACE"] %>/<%= @args[0] %>
+
+windows:
+  - NeoVim:
+      - nvim
+  - shell:
+      - git pull
