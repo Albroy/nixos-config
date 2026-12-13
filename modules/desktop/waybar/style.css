@@ -1,0 +1,123 @@
+
+* {
+    font-weight: 500;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: @bg-bar;
+    color: @fg-dim;
+}
+
+/* Workspaces */
+#workspaces {
+    margin: 0 8px;
+}
+
+#workspaces button {
+    color: @muted;
+    background: transparent;
+    padding: 0 8px;
+    margin: 0 2px;
+}
+
+#workspaces button.active {
+    color: @accent;
+    border-bottom: 2px solid @accent;
+}
+
+#workspaces button:hover {
+    color: @fg;
+    background: transparent;
+}
+
+.taskbar-window {
+    padding: 0 2px;
+    margin: 0;
+}
+
+#workspaces button .workspace-label {
+    margin-right: 4px;
+}
+
+#workspaces button.urgent {
+    color: @red;
+}
+
+/* Active window */
+#window {
+    color: @muted;
+    padding: 0 12px;
+}
+
+/* Right modules */
+#privacy,
+#backlight,
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#temperature,
+#battery,
+#clock,
+#tray {
+    padding: 0 8px;
+    margin: 0 2px;
+    background: transparent;
+}
+
+/* Accent colors */
+#privacy {
+    color: @red;
+}
+
+#backlight {
+    color: @fg-dim;
+}
+
+#pulseaudio {
+    color: @yellow;
+}
+
+#network {
+    color: @cyan;
+}
+
+#cpu {
+    color: @green;
+}
+
+#memory {
+    color: @purple;
+}
+
+#temperature {
+    color: @orange;
+}
+
+#battery {
+    color: @green;
+}
+
+#battery.warning {
+    color: @yellow;
+}
+
+#battery.critical {
+    color: @red;
+}
+
+#clock {
+    color: @fg;
+}
+
+tooltip {
+    background: @bg-alt;
+    color: @fg;
+    border: 1px solid @border;
+    border-radius: 8px;
+    padding: 4px;
+}
+
