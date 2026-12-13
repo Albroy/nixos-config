@@ -37,8 +37,6 @@ in
       users.users.${user.name}.extraGroups = [ "gamemode" ];
 
       programs.gamescope.enable = true;
-
-      services.power-profiles-daemon.enable = true;
     };
 
   config.modules.homeManager.apps = {
