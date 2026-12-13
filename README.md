@@ -40,7 +40,6 @@ modules/
 
 ## TODO
 
-- nix-update-inputs [input]
 - backup-home: choose the restic target type
 - Host template
 
