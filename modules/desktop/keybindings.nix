@@ -107,7 +107,7 @@
         (bind ''"XF86AudioMicMute"'' ''hl.dsp.exec_cmd("pactl set-source-mute @DEFAULT_SOURCE@ toggle")'')
 
         # Lock
-        (bind ''mainMod .. " + L"'' ''hl.dsp.exec_cmd("swaylock")'')
+        (bind ''mainMod .. " + L"'' ''hl.dsp.exec_cmd("loginctl lock-session")'')
         # Other function keys
         (bind ''"XF86Calculator"'' ''hl.dsp.exec_cmd("gnome-calculator")'')
         # (bind ''"XF86Lock"'' ''hl.dsp.exec_cmd("hyprlock")'')

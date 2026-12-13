@@ -1,77 +1,94 @@
 { config, lib, ... }:
 
 let
-  c = config.my.theme.colors;
-  hex = lib.removePrefix "#";
+  theme = config.my.theme;
+  c = theme.colors;
+  rgb = color: "rgb(${lib.removePrefix "#" color})";
 in
 {
   modules.nixos.desktop = {
-    security.pam.services.swaylock = { };
+    security.pam.services.hyprlock = { };
   };
 
   modules.homeManager.desktop =
-    { config, pkgs, ... }:
+    { config, ... }:
     let
       hyprctl = "${config.wayland.windowManager.hyprland.package}/bin/hyprctl";
+      dpms = action: "${hyprctl} dispatch 'hl.dsp.dpms({ action = \"${action}\" })'";
     in
     {
-      programs.swaylock = {
+      programs.hyprlock = {
         enable = true;
-        package = pkgs.swaylock-effects;
-
         settings = {
-          screenshots = true;
-          effect-blur = "7x5";
-          effect-greyscale = true;
-          clock = true;
-          indicator = true;
+          general.hide_cursor = true;
 
-          ring-color = hex c.accent;
-          key-hl-color = hex c.green;
-          bs-hl-color = hex c.red;
-          inside-color = "${hex c.bg}cc";
-          ring-ver-color = hex c.cyan;
-          inside-ver-color = "${hex c.bg}cc";
-          ring-wrong-color = hex c.red;
-          inside-wrong-color = "${hex c.bg}cc";
-          ring-clear-color = hex c.yellow;
-          inside-clear-color = "${hex c.bg}cc";
-          text-color = hex c.fg;
-          text-ver-color = hex c.fg;
-          text-wrong-color = hex c.red;
-          text-clear-color = hex c.fg;
-          line-color = "00000000";
-          line-ver-color = "00000000";
-          line-wrong-color = "00000000";
-          line-clear-color = "00000000";
-          separator-color = "00000000";
+          background = [
+            {
+              path = "screenshot";
+              blur_passes = 3;
+              blur_size = 7;
+              vibrancy = 0.0;
+              color = rgb c.bg; # fallback if the screenshot fails
+            }
+          ];
+
+          input-field = [
+            {
+              size = "300, 50";
+              position = "0, -80";
+              halign = "center";
+              valign = "center";
+              rounding = theme.radius;
+              outline_thickness = 2;
+              outer_color = rgb c.accent;
+              inner_color = rgb c.bg-alt;
+              font_color = rgb c.fg;
+              check_color = rgb c.yellow;
+              fail_color = rgb c.red;
+              placeholder_text = "";
+              fade_on_empty = false;
+            }
+          ];
+
+          label = [
+            {
+              text = "$TIME";
+              font_family = theme.font.family;
+              font_size = 64;
+              color = rgb c.fg;
+              position = "0, 80";
+              halign = "center";
+              valign = "center";
+            }
+          ];
         };
       };
 
-      services.swayidle = {
+      services.hypridle = {
         enable = true;
+        settings = {
+          general = {
+            lock_cmd = "pidof hyprlock || hyprlock";
+            before_sleep_cmd = "loginctl lock-session";
+            after_sleep_cmd = dpms "on";
+          };
 
-        timeouts = [
-          {
-            timeout = 300;
-            command = "${pkgs.swaylock-effects}/bin/swaylock -f";
-          }
-          {
-            timeout = 600;
-            command = "${hyprctl} dispatch 'hl.dsp.dpms({ action = \"off\" })'";
-            resumeCommand = "${hyprctl} dispatch 'hl.dsp.dpms({ action = \"on\" })'";
-          }
-          {
-            timeout = 1200;
-            command = "${pkgs.systemd}/bin/systemctl suspend";
-          }
-        ];
-
-        events = {
-          "before-sleep" = "${pkgs.swaylock-effects}/bin/swaylock -f";
-          "after-resume" = "${hyprctl} dispatch 'hl.dsp.dpms({ action = \"enable\" })'";
+          listener = [
+            {
+              timeout = 300;
+              on-timeout = "loginctl lock-session";
+            }
+            {
+              timeout = 600;
+              on-timeout = dpms "off";
+              on-resume = dpms "on";
+            }
+            {
+              timeout = 1200;
+              on-timeout = "systemctl suspend";
+            }
+          ];
         };
       };
-
     };
 }
