@@ -7,9 +7,15 @@
       settings.gui = {
         nerdFontsVersion = "3";
         theme = {
-          activeBorderColor = [ "#ff9e64" "bold" ];
+          activeBorderColor = [
+            "#ff9e64"
+            "bold"
+          ];
           inactiveBorderColor = [ "#27a1b9" ];
-          searchingActiveBorderColor = [ "#ff9e64" "bold" ];
+          searchingActiveBorderColor = [
+            "#ff9e64"
+            "bold"
+          ];
           optionsTextColor = [ "#7aa2f7" ];
           selectedLineBgColor = [ "#283457" ];
           inactiveViewSelectedLineBgColor = [ "#292e42" ];
