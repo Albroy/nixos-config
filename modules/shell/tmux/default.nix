@@ -35,7 +35,7 @@
           # Renumber windows after removing one
           set -g renumber-windows on
           # Fast session switching using fzf
-          bind f run-shell -b "tmux list-sessions -F '##S' | fzf-tmux --preview 'tmux capture-pane -ep -t {}' --preview-window=right:55%:wrap | xargs -r tmux switch -t"
+          bind f run-shell -b "tmux list-sessions -F '##S' | fzf-tmux --preview 'tmux capture-pane -ep -t {}' --preview-window=right:55%:wrap | xargs -r tmux switch-client -t"
 
           # Chord tables (prefix = C-b):  j … = JOIN/attach   u … = UNLINK/detach   (never delete)
           bind j switch-client -T joinmode
