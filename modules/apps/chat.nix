@@ -3,7 +3,7 @@
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
-        discord
+        unstable.discord
         whatsapp-electron
         unstable.signal-desktop
       ];
