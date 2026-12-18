@@ -15,7 +15,7 @@ in
         dev
         apps
         alb
-      ]);
+      ];
 
       hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
       environment.systemPackages = [ pkgs.libva-utils ];
