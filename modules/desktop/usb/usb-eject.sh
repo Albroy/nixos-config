@@ -12,6 +12,10 @@ fi
 sel=$(printf '%s\n' "$devices" | rofi -dmenu -i -p "Eject" | awk '{print $1}')
 [ -z "$sel" ] && exit 0
 
+mnt=$(lsblk -no MOUNTPOINT "$sel")
+notify-send "USB" "Writing pending data to $sel"
+sync -f "$mnt"
+
 if ! udisksctl unmount -b "$sel"; then
   notify-send -u critical "USB" "Failed to unmount $sel (busy?)"
   exit 1

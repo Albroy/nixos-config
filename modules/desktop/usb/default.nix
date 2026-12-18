@@ -11,6 +11,7 @@
         pkgs.writeShellApplication {
           inherit name;
           runtimeInputs = with pkgs; [
+            coreutils
             util-linux
             jq
             gawk
