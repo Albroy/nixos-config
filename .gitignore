@@ -3,3 +3,6 @@ output-*.txt
 
 # hardware
 /hardware-configuration.nix
+
+# others
+/result
