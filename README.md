@@ -5,14 +5,14 @@ NixOS + Home Manager configuration, without flakes.
 ## Installation
 
 ```bash
-sudo git cone git@github.com:Albroy/nixos-config.git /etc/nixos
+sudo git clone git@github.com:Albroy/nixos-config.git /etc/nixos
 ```
 
 First switch on a fresh machine (no `fetch-tree` in nix.conf, no pinned `NIX_PATH`):
 
 ```bash
 P=$(nix-instantiate --option extra-experimental-features fetch-tree --eval -E '(import /etc/nixos/unflake.nix).nixpkgs.outPath' | tr -d '"')
-sudo env NIX_PATH="nixpkgs=$P:nixos-config=/etc/nixos/configuration.nix" nixos-rebuild switch --option extra-experimental-features fetch-tree
+sudo env NIXOS_HOST=<host> NIX_PATH="nixpkgs=$P:nixos-config=/etc/nixos/configuration.nix" nixos-rebuild switch --option extra-experimental-features fetch-tree
 ```
 
 ## Usage
@@ -29,7 +29,7 @@ default.nix         evalModules(import-tree ./modules)
 unflake.nix         GENERATED: pinned inputs
 modules/
   meta/             options, my.user, inputs, overlays, home-manager wiring
-  hosts/<host>/     host: aspects, hardware, monitors
+  hosts/<host>/     host: aspects, monitors
   users/            user accounts
   system/           boot, locale, network, keyboard, nix
   desktop/          theme, hyprland, waybar, rofi, kitty, lock, screenshot, ocr
@@ -41,12 +41,6 @@ modules/
 ## TODO
 
 - backup-home: choose the restic target type
-- Host template
-
-  ```bash
-  sudo nixos-generate-config --show-hardware-config \
-    > /etc/nixos/modules/hosts/<host>/_hardware-configuration.nix
-  ```
 
 ## How it works
 

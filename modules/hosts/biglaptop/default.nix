@@ -7,10 +7,7 @@ in
   modules.nixos.biglaptop =
     { pkgs, ... }:
     {
-      imports = [
-        ./_hardware-configuration.nix
-      ]
-      ++ (with aspects; [
+      imports = with aspects; [
         base
         system
         desktop
@@ -39,6 +36,9 @@ in
   #   nix-build -A nixosConfigurations.biglaptop.config.system.build.toplevel
   nixosConfigurations.biglaptop = import (inputs.nixpkgs.outPath + "/nixos/lib/eval-config.nix") {
     system = null;
-    modules = [ aspects.biglaptop ];
+    modules = [
+      aspects.biglaptop
+      ../../../hardware-configuration.nix
+    ];
   };
 }

@@ -2,4 +2,4 @@
 output-*.txt
 
 # hardware
-_hardware-configuration.nix
+/hardware-configuration.nix

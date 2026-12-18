@@ -4,6 +4,7 @@
     {
       home.packages = with pkgs; [
         jq
+        git
         yq
         ripgrep
         tree
