@@ -27,6 +27,7 @@ nix-switch   # alias: sudo nixos-rebuild switch --option extra-experimental-feat
 configuration.nix   shim for nixos-rebuild
 default.nix         evalModules(import-tree ./modules)
 unflake.nix         GENERATED: pinned inputs
+images/             installer ISO (standalone, see images/README.md)
 modules/
   meta/             options, my.user, inputs, overlays, home-manager wiring
   hosts/<host>/     host: aspects, monitors
