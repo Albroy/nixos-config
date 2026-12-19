@@ -13,6 +13,7 @@ in
         shell
         alb
         sshd
+        paperless
       ];
 
       networking.hostName = "homelab";
