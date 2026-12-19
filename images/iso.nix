@@ -6,7 +6,7 @@ let
     fileset = lib.fileset.gitTracked ../.;
   };
 
-  n-install = pkgs.writeShellApplication {
+  n-install = import ../modules/meta/_shell-app pkgs {
     name = "n-install";
     runtimeInputs = with pkgs; [
       coreutils

@@ -1,21 +1,6 @@
 # n-install <host> [user] <disk>: WIPES <disk>, then installs <host> on it.
 # [user] gets the password prompt at the end
 
-case "${TERM:-}" in
-  *-256color|*direct*) ACCENT=$'\e[38;5;135m' ;;
-  *)                   ACCENT=$'\e[35m' ;;
-esac
-RED=$'\e[31m'
-YELLOW=$'\e[33m'
-GREEN=$'\e[32m'
-BOLD=$'\e[1m'
-SGR0=$'\e[0m'
-
-step() { echo "${BOLD}${ACCENT}== $*${SGR0}"; }
-warn() { echo "${BOLD}${YELLOW}warning:${SGR0} $*" >&2; }
-die()  { echo "${BOLD}${RED}error:${SGR0} $*" >&2; exit 1; }
-ok()   { echo "${BOLD}${GREEN}$*${SGR0}"; }
-
 [ "$(id -u)" = 0 ] || exec sudo "$0" "$@"
 case $# in
   2) host=$1 user=alb disk=$2 ;;
@@ -53,7 +38,7 @@ done
 
 lsblk -o NAME,MODEL,SIZE,TYPE,FSTYPE,LABEL "$disk"
 echo
-echo "${BOLD}${RED}EVERYTHING ON $disk WILL BE ERASED.${SGR0}"
+echo "${C_BOLD}${C_RED}EVERYTHING ON $disk WILL BE ERASED.${C_RESET}"
 read -rp "Type $disk to confirm: " answer
 [ "$answer" = "$disk" ] || die "aborted"
 

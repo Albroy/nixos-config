@@ -1,4 +1,4 @@
-# pkgs.unstable.<pkg>, also available in HM(useGlobalPkgs).
+# pkgs.unstable.<pkg> and pkgs.shellApp, also available in HM(useGlobalPkgs).
 { inputs, ... }:
 
 {
@@ -7,6 +7,8 @@
 
     nixpkgs.overlays = [
       (final: prev: {
+        shellApp = import ./_shell-app final;
+
         unstable = import inputs.nixpkgs-unstable.outPath {
           system = prev.stdenv.hostPlatform.system;
           config.allowUnfree = true;
