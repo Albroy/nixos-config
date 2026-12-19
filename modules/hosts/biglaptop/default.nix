@@ -15,6 +15,7 @@ in
         dev
         apps
         alb
+        homelab-client
       ];
 
       hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
