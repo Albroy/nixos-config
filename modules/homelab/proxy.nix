@@ -65,7 +65,13 @@
 
         services.caddy = {
           enable = true;
-          globalConfig = "skip_install_trust"; # TODO
+          globalConfig = ''
+            skip_install_trust # TODO
+            # only TCP 443 open: h3 makes browsers hang, then fail
+            servers {
+              protocols h1 h2
+            }
+          '';
           virtualHosts.${lib.concatMapStringsSep ", " (h: "https://${h}") cfg.hosts}.extraConfig = ''
             tls internal
             ${lib.concatMapStrings route (lib.attrValues cfg.routes)}
