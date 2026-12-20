@@ -1,5 +1,5 @@
 # Caddy on 443, one route per path, internal CA
-#   my.proxy.routes.<name> = { path = "/<prefix>"; upstream = <port>; };
+#   my.proxy.routes.<name> = { path = "/<prefix>"; upstream = <port>; };  upstreamHost: VPN netns address for confined apps
 {
   modules.nixos.proxy =
     { config, lib, ... }:
@@ -10,7 +10,7 @@
       route = r: ''
         redir ${r.path} ${r.path}/ 308
         handle ${r.path}/* {
-          reverse_proxy 127.0.0.1:${toString r.upstream}
+          reverse_proxy ${r.upstreamHost}:${toString r.upstream}
         }
       '';
     in
@@ -36,7 +36,12 @@
                   };
                   upstream = mkOption {
                     type = types.port;
-                    description = "Port on 127.0.0.1";
+                    description = "Port on upstreamHost";
+                  };
+                  upstreamHost = mkOption {
+                    type = types.str;
+                    default = "127.0.0.1";
+                    description = "Host-local address only: loopback, or the VPN netns";
                   };
                 };
               }
