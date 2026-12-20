@@ -15,6 +15,8 @@ P=$(nix-instantiate --option extra-experimental-features fetch-tree --eval -E '(
 sudo env NIXOS_HOST=<host> NIX_PATH="nixpkgs=$P:nixos-config=/etc/nixos/configuration.nix" nixos-rebuild switch --option extra-experimental-features fetch-tree
 ```
 
+homelab: [modules/homelab/README.md](modules/homelab/README.md).
+
 ## Usage
 
 ```bash
