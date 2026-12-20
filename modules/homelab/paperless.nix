@@ -48,10 +48,37 @@ in
           };
         };
 
+        # Grafana keeps 3000
+        services.gotenberg.port = 3100;
+
         my.proxy.routes.paperless = {
           inherit (cfg) path;
           upstream = config.services.paperless.port;
         };
+
+        services.prometheus.exporters = {
+          postgres = {
+            enable = true;
+            listenAddress = config.my.monitoring.listenAddress;
+            dataSourceName = "user=postgres-exporter database=paperless host=/run/postgresql sslmode=disable";
+          };
+          redis = {
+            enable = true;
+            listenAddress = config.my.monitoring.listenAddress;
+            extraFlags = [ "--redis.addr=unix://${config.services.redis.servers.paperless.unixSocket}" ];
+          };
+        };
+
+        services.postgresql.ensureUsers = [ { name = "postgres-exporter"; } ];
+        systemd.services.postgresql-setup.script = lib.mkAfter ''
+          psql -d postgres -v ON_ERROR_STOP=1 -c 'GRANT pg_monitor TO "postgres-exporter"'
+        '';
+
+        systemd.services.prometheus-redis-exporter.serviceConfig.SupplementaryGroups = [
+          config.services.redis.servers.paperless.group
+        ];
+
+        my.monitoring.probes = [ "https://127.0.0.1${cfg.path}/accounts/login/" ];
       };
     };
 }
