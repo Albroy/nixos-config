@@ -44,6 +44,11 @@
           );
           default = { };
         };
+        allowedSources = mkOption {
+          type = types.listOf types.str;
+          default = [ "192.168.1.0/24" ];
+          description = "IPv4 subnets only";
+        };
       };
 
       config = lib.mkIf (cfg.routes != { }) {
@@ -51,6 +56,10 @@
           {
             assertion = lib.allUnique (lib.mapAttrsToList (_: r: r.path) cfg.routes);
             message = "duplicate paths : my.proxy.routes";
+          }
+          {
+            assertion = cfg.allowedSources != [ ];
+            message = "my.proxy.allowedSources is empty";
           }
         ];
 
@@ -63,7 +72,17 @@
           '';
         };
 
-        networking.firewall.allowedTCPPorts = [ 443 ];
+        networking.firewall =
+          if config.networking.nftables.enable then
+            {
+              extraInputRules = "ip saddr { ${lib.concatStringsSep ", " cfg.allowedSources} } tcp dport 443 accept";
+            }
+          else
+            {
+              extraCommands = lib.concatMapStringsSep "\n" (
+                s: "iptables -A nixos-fw -p tcp --dport 443 -s ${s} -j nixos-fw-accept"
+              ) cfg.allowedSources;
+            };
       };
     };
 }
