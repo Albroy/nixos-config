@@ -14,6 +14,7 @@ in
         alb
         sshd
         paperless
+        monitoring
       ];
 
       networking.hostName = "homelab";
