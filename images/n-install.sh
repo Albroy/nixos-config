@@ -83,6 +83,19 @@ opts=(--option extra-experimental-features fetch-tree)
 nixpkgs=$(nix-instantiate "${opts[@]}" --eval -E "(import $config/unflake.nix).nixpkgs.outPath" | tr -d '"')
 NIXOS_HOST=$host nixos-install --root /mnt --no-channel-copy -I "nixpkgs=$nixpkgs" "${opts[@]}"
 
+grafana=$(nix-instantiate "${opts[@]}" --eval -E "(import $config).nixosConfigurations.$host.config.services.grafana.enable")
+if [ "$grafana" = true ]; then
+  step "secrets"
+  secrets=/mnt/var/lib/secrets
+  install -d -m 700 "$secrets"
+  (
+    umask 077
+    [ -e "$secrets/grafana-admin-password" ] || openssl rand -base64 24 >"$secrets/grafana-admin-password"
+    [ -e "$secrets/grafana-secret-key" ] || openssl rand -hex 32 >"$secrets/grafana-secret-key"
+  )
+  echo "grafana admin password: /var/lib/secrets/grafana-admin-password"
+fi
+
 step "password for $user"
 nixos-enter --root /mnt -c "id $user" >/dev/null 2>&1 \
   || die "no user '$user' in $host. Installed anyway: reboot, log in as root, then passwd <user>"

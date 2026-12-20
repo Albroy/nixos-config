@@ -21,6 +21,7 @@ let
       systemd
       nix
       nixos-install-tools
+      openssl
     ];
     runtimeEnv = {
       REPO = "https://github.com/Albroy/nixos-config.git";
