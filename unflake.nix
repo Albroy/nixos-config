@@ -7,10 +7,18 @@ let
       type = "git";
       url = "https://github.com/nix-community/home-manager";
       ref = "release-26.11";
-      rev = "3be7d9ff828ecc71ea5f1228ccaa235e59c510a0";
+      rev = "5d530c2d34fbaeb586fa426147423f66966a2048";
       shallow = true;
-      lastModified = 1797052598;
-      narHash = "sha256-zybrwawu3muLEEEariE7Jb8cQQV/UyjmL5q3OzTJVmU=";
+      lastModified = 1797631148;
+      narHash = "sha256-cZPEolQTyWfSDkPBiGabnE3dWw7KsWiCX39c8V3HKvk=";
+    };
+    unflake_git_https---github-com-Maroka-chan-VPN-Confinement_shallow = {
+      type = "git";
+      url = "https://github.com/Maroka-chan/VPN-Confinement";
+      rev = "73836e4c0ea2d6bab55f985bf0b4d699b28fb8df";
+      shallow = true;
+      lastModified = 1796942940;
+      narHash = "sha256-b+WGxoM76hqS2oGzGmqbSLLsF622stZf4FCMEM5Z0zM=";
     };
     unflake_git_https---github-com-denful-flake-file_shallow = {
       type = "git";
@@ -23,10 +31,10 @@ let
     unflake_git_https---github-com-nix-community-NUR_shallow = {
       type = "git";
       url = "https://github.com/nix-community/NUR";
-      rev = "253c2a6865a5ba0b8ffcaf4aa155e19d61f8b209";
+      rev = "52d71d995471366b8ebbde29f07a474b13292609";
       shallow = true;
-      lastModified = 1797175989;
-      narHash = "sha256-qAXsBfZTGzX6yPNxtflIvE7CJWTVkxLOfzNYZdV3b7I=";
+      lastModified = 1797684790;
+      narHash = "sha256-M0Z0NcusYl2+UhCFXQa1Qr3EWohhzV0P85K5Ogj+DSY=";
     };
     unflake_git_https---github-com-vic-import-tree_shallow = {
       type = "git";
@@ -38,19 +46,20 @@ let
     };
     unflake_tarball_https---channels-nixos-org-nixos-26-11-nixexprs-tar-xz = {
       type = "tarball";
-      url = "https://releases.nixos.org/nixos/26.11/nixos-26.11.2320.ff8c1669a92f/nixexprs.tar.xz";
-      rev = "ff8c1669a92f2e940794464130164ea73ed8c9a6";
-      lastModified = 1797089183;
-      narHash = "sha256-xnDxh/L4PLj+cYEfC4Otfi7O0VabGMHUmFxlcRqAgJc=";
+      url = "https://releases.nixos.org/nixos/26.11/nixos-26.11.2936.d33083e70a19/nixexprs.tar.xz";
+      rev = "d33083e70a19ddc785e800fe616d5458c4651efb";
+      lastModified = 1797538450;
+      narHash = "sha256-XqV4e7MsWOcxW6pbiaMAGdJPAdGH+jvBebr6vhJhmAU=";
     };
     unflake_tarball_https---channels-nixos-org-nixos-unstable-nixexprs-tar-xz = {
       type = "tarball";
-      url = "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.xz";
-      rev = "a349d4b3ce421fa2a68b233bf13609665ebf0884";
-      lastModified = 1796840808;
-      narHash = "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=";
+      url = "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.xz";
+      rev = "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
+      lastModified = 1797460341;
+      narHash = "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=";
     };
     unflake_git_https---github-com-nix-community-home-manager_ref_release-26-11_shallow_flake_false = unflake_git_https---github-com-nix-community-home-manager_ref_release-26-11_shallow;
+    unflake_git_https---github-com-Maroka-chan-VPN-Confinement_shallow_flake_false = unflake_git_https---github-com-Maroka-chan-VPN-Confinement_shallow;
     unflake_git_https---github-com-nix-community-NUR_shallow_flake_false = unflake_git_https---github-com-nix-community-NUR_shallow;
     unflake_tarball_https---channels-nixos-org-nixos-26-11-nixexprs-tar-xz_flake_false = unflake_tarball_https---channels-nixos-org-nixos-26-11-nixexprs-tar-xz;
     unflake_tarball_https---channels-nixos-org-nixos-unstable-nixexprs-tar-xz_flake_false = unflake_tarball_https---channels-nixos-org-nixos-unstable-nixexprs-tar-xz;
@@ -78,6 +87,7 @@ let
     in self;
   universe = rec {
     unflake_git_https---github-com-nix-community-home-manager_ref_release-26-11_shallow_flake_false = deps.unflake_git_https---github-com-nix-community-home-manager_ref_release-26-11_shallow_flake_false;
+    unflake_git_https---github-com-Maroka-chan-VPN-Confinement_shallow_flake_false = deps.unflake_git_https---github-com-Maroka-chan-VPN-Confinement_shallow_flake_false;
     unflake_git_https---github-com-denful-flake-file_shallow = inject "unflake_git_https---github-com-denful-flake-file_shallow" "flake.nix" "";
     unflake_git_https---github-com-nix-community-NUR_shallow_flake_false = deps.unflake_git_https---github-com-nix-community-NUR_shallow_flake_false;
     unflake_git_https---github-com-vic-import-tree_shallow = inject "unflake_git_https---github-com-vic-import-tree_shallow" "flake.nix" "";
@@ -91,6 +101,7 @@ let
     nixpkgs = universe.unflake_tarball_https---channels-nixos-org-nixos-26-11-nixexprs-tar-xz_flake_false;
     nixpkgs-unstable = universe.unflake_tarball_https---channels-nixos-org-nixos-unstable-nixexprs-tar-xz_flake_false;
     nur = universe.unflake_git_https---github-com-nix-community-NUR_shallow_flake_false;
+    vpn-confinement = universe.unflake_git_https---github-com-Maroka-chan-VPN-Confinement_shallow_flake_false;
   };
 in inputs // {
   withInputs = fn: let outputs = fn (inputs // { inherit self; }); self = outputs // {
