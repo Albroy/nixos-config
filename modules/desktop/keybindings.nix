@@ -22,9 +22,9 @@
         # (bind ''mainMod .. " + CTRL + C"'' ''hl.dsp.exec_cmd("gnome-calculator")'')
 
         # Display zoom
-        (bind ''mainMod .. " + SHIFT + mouse_down"'' ''hl.dsp.exec_cmd("hyprctl -q keyword cursor:zoom_factor 1.1")'')
-        (bind ''mainMod .. " + SHIFT + mouse_up"'' ''hl.dsp.exec_cmd("hyprctl -q keyword cursor:zoom_factor 0.9")'')
-        (bind ''mainMod .. " + SHIFT + Z"'' ''hl.dsp.exec_cmd("hyprctl -q keyword cursor:zoom_factor 1")'')
+        (bind ''mainMod .. " + SHIFT + mouse_down"'' ''function() zoom(1.1) end'')
+        (bind ''mainMod .. " + SHIFT + mouse_up"'' ''function() zoom(0.9) end'')
+        (bind ''mainMod .. " + SHIFT + Z"'' ''function() zoom(0) end'')
 
         # Windows
         (bind ''mainMod .. " + Q"'' "hl.dsp.window.kill()")
@@ -155,6 +155,29 @@
         mainMod = {
           _var = "SUPER";
         };
+        zoom = {
+          _var = lua ''
+            function(f)
+              local prev = hl.get_config("cursor.zoom_factor")
+              local z = f == 0 and 1 or math.max(1, prev * f)
+              hl.config({ cursor = { zoom_factor = z } })
+              -- back to 1 through the config leaves stale zoomed tiles on later partial redraws.
+              -- Reset always reloads: a pinch zoom does not show in the config value
+              if f == 0 or (z == 1 and prev > 1) then
+                hl.timer(function() hl.dispatch(hl.dsp.force_renderer_reload()) end, { timeout = 400, type = "oneshot" })
+              end
+            end'';
+        };
+
+        # touchpad
+        gesture = [
+          {
+            fingers = 2;
+            direction = "pinch";
+            action = "cursorZoom";
+            mode = "live";
+          }
+        ];
 
         bind = map (b: mkBind b.keys b.dispatcher) (mainBinds ++ workspaceBinds);
       };
