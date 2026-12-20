@@ -51,6 +51,9 @@ in
         # Grafana keeps 3000
         services.gotenberg.port = 3100;
 
+        # DB migrations
+        systemd.services.paperless-scheduler.serviceConfig.TimeoutStartSec = "10min";
+
         my.proxy.routes.paperless = {
           inherit (cfg) path;
           upstream = config.services.paperless.port;
