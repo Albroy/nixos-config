@@ -1,4 +1,3 @@
-# pkgs.unstable.<pkg> and pkgs.shellApp, also available in HM(useGlobalPkgs).
 { inputs, ... }:
 
 {
@@ -8,6 +7,7 @@
     nixpkgs.overlays = [
       (final: prev: {
         shellApp = import ./_shell-app final;
+        fzfPicker = import ./_experimental/fzf-picker final;
 
         unstable = import inputs.nixpkgs-unstable.outPath {
           system = prev.stdenv.hostPlatform.system;
