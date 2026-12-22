@@ -2,9 +2,22 @@
   modules.homeManager.shell =
     { pkgs, ... }:
 
+    let
+      sessionPicker = pkgs.writeShellApplication {
+        name = "tmux-session-picker";
+        runtimeInputs = with pkgs; [
+          fzf
+          tmux
+          gnused
+          coreutils
+        ];
+        text = builtins.readFile ./session-picker.sh;
+      };
+    in
     {
-      home.packages = with pkgs; [
-        tmuxinator
+      home.packages = [
+        pkgs.tmuxinator
+        sessionPicker
       ];
       programs.tmux = {
         enable = true;
@@ -35,7 +48,9 @@
           # Renumber windows after removing one
           set -g renumber-windows on
           # Fast session switching using fzf
-          bind f run-shell -b "tmux list-sessions -F '##S' | fzf-tmux --preview 'tmux capture-pane -ep -t {}' --preview-window=right:55%:wrap | xargs -r tmux switch-client -t"
+          bind f run-shell -b tmux-session-picker
+          # Native find-window, displaced from f
+          bind F command-prompt "find-window -Z -- '%%'"
 
           # Chord tables (prefix = C-b):  j … = JOIN/attach   u … = UNLINK/detach   (never delete)
           bind j switch-client -T joinmode
